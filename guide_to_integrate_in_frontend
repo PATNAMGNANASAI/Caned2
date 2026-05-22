@@ -1,0 +1,30 @@
+Step 3: Frontend Integration (Future-Proofing for Angular)
+When you move to Angular, the frontend developer will only need to know two things:
+
+The API URL: http://localhost:8000/api/search/simple and http://localhost:8000/api/search/ai.
+
+The JSON Interface (Data Model): Give them this exact TypeScript representation of what FastAPI will send and receive.
+
+// search.models.ts (Save this for your Angular project)
+
+// What Angular sends to the backend (Body)
+export interface SearchRequest {
+  query: string;
+}
+
+// What Angular receives from the left search bar (/api/search/simple)
+export interface SimpleSearchResponse {
+  type: string;
+  query: string;
+  documents_found: string[]; // e.g. ["guide.pdf", "policy.docx"]
+}
+
+// What Angular receives from the right AI icon (/api/search/ai)
+export interface AISearchResponse {
+  type: string;
+  query: string;
+  ai_response: string; // The fully formatted Markdown string with summary, steps, and sources
+}
+
+
+By providing these TypeScript interfaces and the API endpoints, your Angular architecture will lock perfectly into this Python backend.

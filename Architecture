@@ -1,0 +1,11 @@
+genesis_backend/
+├── Sai_env/                  # Your virtual environment
+├── data/                     # Drop all raw files here (PDFs, DOCX, etc.)
+├── chroma_db/                # (Will auto-generate)
+├── doclingstore/             # (Will auto-generate)
+├── .env                      
+├── requirements.txt          
+├── prompts.py                # NEW: Centralized Prompt Engineering
+├── LlamaIndexManager1.py     # Core RAG logic (Updated for flattened data)
+├── ingest.py                 # Manual ingestion script
+└── main.py                   # FastAPI + AutoGen server
